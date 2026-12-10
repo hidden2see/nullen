@@ -1,5 +1,6 @@
 import { IBM_Plex_Mono, Modak } from "next/font/google";
 import Navbar from "@/components/navbar"
+import SiteFooter from "@/components/site-footer";
 import "./globals.css";
 import {cn} from "@/lib/utils";
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="">
         <Navbar />
       {children}
+        <SiteFooter />
       </body>
     </html>
   );

@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   function toggleTheme() {
     const dark = document.documentElement.classList.toggle("dark");
@@ -25,7 +27,7 @@ export default function Navbar() {
         >
           <Link
             href="/"
-            aria-current="page"
+            aria-current={pathname === "/" ? "page" : undefined}
             className="group flex max-w-max min-w-0 flex-1 items-center"
           >
             <Image
@@ -65,7 +67,7 @@ export default function Navbar() {
           >
             <li>
               <Link
-                href="#endpoints"
+                href="/#endpoints"
                 onClick={() => setOpen(false)}
                 className="text-[0.9375rem] font-bold tracking-[0.05em] text-ink uppercase transition-colors hover:text-clay"
               >
@@ -74,7 +76,7 @@ export default function Navbar() {
             </li>
             <li>
               <Link
-                href="#pricing"
+                href="/#pricing"
                 onClick={() => setOpen(false)}
                 className="text-[0.9375rem] font-bold tracking-[0.05em] text-ink uppercase transition-colors hover:text-clay"
               >
@@ -83,7 +85,8 @@ export default function Navbar() {
             </li>
             <li>
               <Link
-                href="#contact"
+                href="/contact"
+                aria-current={pathname === "/contact" ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className="text-[0.9375rem] font-bold tracking-[0.05em] text-ink uppercase transition-colors hover:text-clay"
               >
@@ -103,7 +106,7 @@ export default function Navbar() {
             </li>
             <li className="w-full md:w-auto">
               <Link
-                href="#endpoints"
+                href="/#endpoints"
                 onClick={() => setOpen(false)}
                 className="inline-flex w-full items-center justify-center border-[3px] border-ink bg-ink px-6 py-3 text-[0.9375rem] font-semibold leading-[1.2] text-paper transition-[translate,background-color] duration-[250ms] ease-[cubic-bezier(0.22,0.9,0.3,1)] hover:-translate-x-1 hover:-translate-y-1 hover:bg-[var(--button-hover)] md:w-auto"
               >

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Container from "@/components/container";
 import Reveal from "@/components/reveal";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Nullen",
@@ -83,20 +83,6 @@ const faqs = [
       "mail.nullen.cc offers temporary inboxes, JSON 2FA/OTP extraction, forwarding aliases, inbound webhooks, and MX checks.",
   },
 ];
-
-function Container({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className={cn("mx-auto w-[calc(100%-3rem)] max-w-[80rem]", className)}>
-      {children}
-    </div>
-  );
-}
 
 function SectionHeading({ number, title }: { number: string; title: string }) {
   return (
@@ -238,12 +224,6 @@ export default function Home() {
           </Container>
         </section>
       </main>
-
-      <footer className="border-t-4 border-clay bg-night py-12 text-cream">
-        <Container className="py-6">
-          <p className="text-[0.9375rem]">Nullen</p>
-        </Container>
-      </footer>
     </>
   );
 }
